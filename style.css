@@ -1,0 +1,160 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+body{
+    height: 100vh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:baseline;
+    background: linear-gradient(135deg, #cd700c, #764ba2);
+}
+
+
+.button{
+    display:flex;
+    gap: 15px;
+}
+
+.button button{
+    padding: 12px 28px;
+    border: none;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+    color: #fff;
+}
+
+.button button:nth-child(1){ background: #38ef7d; color: rgb(14, 117, 207); }
+.button button:nth-child(2){ background: #ffd200; color:#764ba2; }
+.button button:nth-child(3){ background: #e74c3c; color: #222; }
+
+.button button:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+
+#toastbox{
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+.toast{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    color: #fff;
+    min-width: 250px;
+    position: relative;
+    overflow: hidden;
+    animation: slideIn 0.5s ease backwards;
+}
+
+.toast.success{
+    background:#38ef7d;
+    color:rgb(14, 117, 207);
+}
+
+.toast.error{
+    background:#e74c3c;
+    color: #010e06;
+}
+
+.toast.invalid{
+    background:#ffd200;
+    color:#764ba2;
+}
+
+.toast-icon{
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight: bold;
+    background: rgba(255,255,255,0.5);
+}
+
+.toast-body{
+    flex:var(#222);
+}
+
+.toast-title{
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.toast-msg{
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+
+.toast-close{
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.2s;
+}
+
+.toast i{
+    margin:0 20px;
+    font-size:35px;
+    color:green
+}
+.toast.error i{
+    color:red;
+}
+.toast.invalid i{
+    color:yellow;
+}
+
+
+.toast::after{
+    content:'';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: green;
+    animation: anim 5s linear forwards;
+}
+
+.toast.error::after{
+    background: rgb(120, 60, 60);
+}
+
+.toast.invalid::after{
+    background: yellow;
+}
+
+@keyframes slideIn{
+    0%{ transform: translateX(100%); opacity: 0; }
+    100%{ transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOut{
+    to{ transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes anim{
+    100%{ width: 0; }
+}
+
+.toast.hide{
+    animation: slideOut 0.4s ease forwards;
+}
